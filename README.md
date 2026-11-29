@@ -17,40 +17,54 @@ The directory structure created by this tool is as follows:
 
 ```
 .pyxwin-cache:/
-├── manifest_<version>:/
-│   └── <channel_name>:/
-│       ├── vs_channel_manifest.json
-│       └── vs_installer_manifest.json
-├── downloads:/
-│   └── <workload_name>:/
-│       └── <architecture>:/
-│           └── ...
-├── unpack:/
-│   └── manifest_<version>:/
-│       └── <channel_name>:/
-│           └── ...
-└── reduced:/
-    └── manifest_<version>:/
-        └── <channel_name>:/
-            ├── msvc-<version>:/
-            │   ├── include:/
-            │   │   └── ...
-            │   └── lib:/
-            │       └── <architecture>:/
-            │           └── ...
-            └── sdk-<version>:/
-                ├── include:/
-                │   └── ...
-                └── lib:/
-                    ├── ucrt:/
-                    │   └── <architecture>:/
-                    │       └── ...
-                    ├── ucrt_enclave:/
-                    │   └── <architecture>:/
-                    │       └── ...
-                    └── um:/
-                        └── <architecture>:/
-                            └── ...
+├── msvcrt:/
+│   ├── manifest_<version>:/
+│   │   └── <channel_name>:/
+│   │       ├── vs_channel_manifest.json
+│   │       └── vs_installer_manifest.json
+│   ├── downloads:/
+│   │   └── manifest_<version>:/
+│   │       └── <channel_name>:/
+│   │           ├── <workload_name>:/
+│   │           │   └── <architecture>:/
+│   │           │       └── ...
+│   │           └── workload_snapshots:/
+│   │               └── <workload_name>.json
+│   ├── unpack:/
+│   │   └── manifest_<version>:/
+│   │       └── <channel_name>:/
+│   │           └── ...
+│   └── reduce:/
+│       └── manifest_<version>:/
+│           └── <channel_name>:/
+│               ├── msvc-<version>:/
+│               │   ├── include:/
+│               │   │   └── ...
+│               │   └── lib:/
+│               │       └── <architecture>:/
+│               │           └── ...
+│               └── sdk-<version>:/
+│                   ├── include:/
+│                   │   └── ...
+│                   └── lib:/
+│                       ├── ucrt:/
+│                       │   └── <architecture>:/
+│                       │       └── ...
+│                       ├── ucrt_enclave:/
+│                       │   └── <architecture>:/
+│                       │       └── ...
+│                       └── um:/
+│                           └── <architecture>:/
+│                               └── ...
+└── pysdk:/
+    ├── downloads:/
+    │   └── <release-name>:/
+    │       ├── <cpython-libs>.tar.gz
+    │       └── ...
+    └── unpacked:/
+        └── <release-name>:/
+            ├── <cpython-libs>
+            └── ...
 ```
 
 Where `<Version>` is the version of the CRT or SDK downloaded.
