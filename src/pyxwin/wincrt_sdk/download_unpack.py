@@ -196,7 +196,7 @@ def _symlink_mixed_case_to_lower_case(unpack_dir: Path) -> None:
 
     """
     for file_path in unpack_dir.rglob("*"):
-        if file_path.suffix.lower() not in {".h", ".hpp", ".hxx", ".inl"}:
+        if file_path.suffix.lower() not in {".h", ".hpp", ".hxx", ".inc", ".inl", ".lib"}:
             continue
         if is_mixed_case(file_path.name):
             lower_case_file_path = file_path.with_name(file_path.name.lower())

@@ -77,16 +77,16 @@
             }
         },
         {
-            "name": "interactive",
+            "name": "wincrt interactive",
             "type": "debugpy",
             "request": "launch",
             "cwd": "${workspaceFolder}",
             "module": "pyxwin_cli",
             "console": "integratedTerminal",
             "args": [
-                "wincrt",
                 "--cache-dir",
                 "${workspaceFolder}/.pyxwin-cache",
+                "wincrt",
                 "interactive",
             ],
             "justMyCode": false,
