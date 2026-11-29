@@ -1,0 +1,46 @@
+
+name: Publish to Codeberg
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: codeberg-small-lazy
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Poetry
+        run: |
+          pipx install poetry
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Get version from tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Configure Codeberg repository
+        env:
+          CODEBERG_OWNER: ${{ github.repository_owner }}
+        run: |
+          poetry config repositories.codeberg \
+            "https://codeberg.org/api/packages/${CODEBERG_OWNER}/pypi"
+
+      - name: Build and publish
+        env:
+          POETRY_HTTP_BASIC_CODEBERG_USERNAME: ${{ github.actor }}
+          POETRY_HTTP_BASIC_CODEBERG_PASSWORD: ${{ secrets.CODEBERG_TOKEN }}
+        run: |
+          poetry version "$VERSION"
+          poetry build
+          poetry publish --repository codeberg
